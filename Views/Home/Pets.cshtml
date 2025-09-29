@@ -1,0 +1,74 @@
+﻿@model u23525275_HW02.Models.DefaultDataService 
+<style>
+    nav {
+        background-color: white;
+    }
+
+    body {
+        background-color: #E4C747;
+    }
+    h1{
+
+    }
+</style>
+
+@{
+    ViewBag.Title = "Pets";
+}
+
+<main>
+    <div class="col-md-3">
+        <div class="dropdown">
+            <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                Type
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                @foreach (var type in u23525275_HW02.Models.DefaultDataService.)
+                {
+                    if (u23525275_HW02.Controllers.HomeController.TypeName != type.MinOfRange && u23525275_HW02.Controllers.HomeController.maxFilter != type.MaxOfRange)
+                    {
+                        <li>@Html.ActionLink(gradeRange.Symbol, "SetGradeFilter", "Home", new { gradeSymbol = type.Symbol }, null)</li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dropdown">
+            <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                Breed
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                @if (u23525275_HW02.Controllers.HomeController.genderFilter != "Male")
+                {
+                    <li>@Html.ActionLink("Male", "SetGenderFilter", "Home", new { gender = "Male" }, null)</li>
+
+                }
+                @if (u23525275_HW02.Controllers.HomeController.genderFilter != "Female")
+                {
+                    <li>@Html.ActionLink("Female", "SetGenderFilter", "Home", new { gender = "Female" }, null)</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dropdown">
+            <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                Location
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                <li>@Html.ActionLink("Reset", "SetGradeFilter", "Home", new { gradeSymbol = "Reset" }, null)</li>
+                @foreach (var gradeRange in u23525275_HW02.Models.DefaultDataService.)
+                {
+                    if (u23525275_HW02.Controllers.HomeController.minFilter != gradeRange.MinOfRange && u23525275_HW02.Controllers.HomeController.maxFilter != gradeRange.MaxOfRange)
+                    {
+                        <li>@Html.ActionLink(gradeRange.Symbol, "SetGradeFilter", "Home", new { gradeSymbol = gradeRange.Symbol }, null)</li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+</main>

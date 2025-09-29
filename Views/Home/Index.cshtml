@@ -1,0 +1,78 @@
+﻿<style>
+    .title {
+        font-size: 100px;
+        text-align: center;
+    }
+
+    #whatWeDo {
+        color: white;
+    }
+
+    #view {
+        color: #E4C747;
+        padding: 10px 20px;
+        background-color: black;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+        #view:hover {
+            background-color: white;
+            color: black;
+        }
+
+    body {
+        background-image: url("../Images/mainbackground.jpg");
+        background-color: #cccccc;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 100px;
+        text-align: center;
+    }
+
+    main {
+        justify-content: center;
+        align-items: center;
+    }
+
+    #whatWeDo {
+        font-size: 50px;
+    }
+</style>
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<main class="hero-image">
+    <section class="row justify-content-center" aria-labelledby="Title">
+        <h1 class="title">Adopt Love,</h1>
+        <h1 class="title">Foster Happiness.</h1>
+    </section>
+
+    <br />
+    <br />
+    <br />
+    <br />
+
+    <div class="justify-content-center">
+        <section class="col-md-4" aria-labelledby="whatWeDo">
+            <h2 id="whatWeDo">What we do?</h2>
+            <p>
+                With a focus on matching the right pet with the right family, RescuePets makes it easy to adopt love and foster happiness.
+            </p>
+            <br /><p><a id="view" href="@Url.Action("Pets", "Home")">View Pets</a></p>
+        </section>
+    </div>
+    <br />
+    <br />
+</main>
+<br />
+<br />
